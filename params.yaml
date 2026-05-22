@@ -1,0 +1,12 @@
+prepare:
+  random_state: 42
+  test_size: 0.2
+  fillna_value: 0   # можно убрать, если используете медиану
+
+train:
+  model_type: "RandomForest"   # или LinearRegression
+  n_estimators: 100
+  max_depth: 10
+
+evaluate:
+  metrics: ["mae", "mse", "rmse", "r2"]

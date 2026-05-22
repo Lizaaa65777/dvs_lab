@@ -1,0 +1,87 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: ae3ae2aa09c952cbe6e3a14a36f00876
+      size: 1619
+    - path: src/prepare.py
+      hash: md5
+      md5: bb0875f94fcc7202ef9292e88d058a49
+      size: 1617
+    params:
+      params.yaml:
+        prepare.fillna_value: 0
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/features/feature_matrix.csv
+      hash: md5
+      md5: 5c43cbc63dc4c4291e380881a4acb863
+      size: 2921
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: 5c43cbc63dc4c4291e380881a4acb863
+      size: 2921
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/features/feature_matrix.csv
+      hash: md5
+      md5: 5c43cbc63dc4c4291e380881a4acb863
+      size: 2921
+    - path: src/train.py
+      hash: md5
+      md5: fdec83bb6bd7416555d91145b310293c
+      size: 1519
+    params:
+      params.yaml:
+        train.max_depth: 10
+        train.model_type: RandomForest
+        train.n_estimators: 100
+    outs:
+    - path: data/features/X_test.csv
+      hash: md5
+      md5: 0e2cf2eeddc50246ee38bbb29dd140f0
+      size: 613
+    - path: data/features/y_test.csv
+      hash: md5
+      md5: b9e3a105fb5687bd20db5c3f5656572e
+      size: 57
+    - path: models/model.pkl
+      hash: md5
+      md5: 11c718d1df8743ebc73c219f4e9df339
+      size: 332942
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/features/X_test.csv
+      hash: md5
+      md5: 0e2cf2eeddc50246ee38bbb29dd140f0
+      size: 613
+    - path: data/features/y_test.csv
+      hash: md5
+      md5: b9e3a105fb5687bd20db5c3f5656572e
+      size: 57
+    - path: models/model.pkl
+      hash: md5
+      md5: 11c718d1df8743ebc73c219f4e9df339
+      size: 332942
+    - path: src/evaluate.py
+      hash: md5
+      md5: 2ddda067e1965c28b3a6d674c5c58431
+      size: 1188
+    params:
+      params.yaml:
+        evaluate.metrics:
+        - mae
+        - mse
+        - rmse
+        - r2
+    outs:
+    - path: metrics/scores.json
+      hash: md5
+      md5: 0713640cc21c08fdda5f02eaf3458a3e
+      size: 126
